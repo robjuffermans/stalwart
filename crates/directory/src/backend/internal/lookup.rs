@@ -32,14 +32,20 @@ impl DirectoryStore for Store {
             QueryBy::Id(account_id) => (account_id.into(), None),
             QueryBy::Credentials(credentials) => match credentials {
                 Credentials::Plain { username, secret } => (
-                    self.get_principal_id(username).await?,
+                    match self.get_principal_id(username).await? {
+                        account_id @ Some(_) => account_id,
+                        None => self.email_to_id(username).await?,
+                    },
                     secret.as_str().into(),
                 ),
                 Credentials::OAuthBearer { token } => {
                     (self.get_principal_id(token).await?, token.as_str().into())
                 }
                 Credentials::XOauth2 { username, secret } => (
-                    self.get_principal_id(username).await?,
+                    match self.get_principal_id(username).await? {
+                        account_id @ Some(_) => account_id,
+                        None => self.email_to_id(username).await?,
+                    },
                     secret.as_str().into(),
                 ),
             },

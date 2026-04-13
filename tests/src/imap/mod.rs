@@ -15,6 +15,7 @@ pub mod fetch;
 pub mod idle;
 pub mod mailbox;
 pub mod managesieve;
+pub mod oidc;
 pub mod pop;
 pub mod search;
 pub mod store;
