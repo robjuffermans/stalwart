@@ -25,6 +25,14 @@ use std::ops::{BitAndAssign, BitOrAssign, BitXorAssign};
 use utils::config::utils::ParseValue;
 use utils::map::vec_map::VecMap;
 
+pub(crate) fn floor_char_boundary(value: &str, index: usize) -> usize {
+    let mut index = index.min(value.len());
+    while index > 0 && !value.is_char_boundary(index) {
+        index -= 1;
+    }
+    index
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SearchOperator {
     LowerThan,

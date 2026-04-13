@@ -80,7 +80,7 @@ impl TermIndexBuilder {
                 SearchValue::Text { value, language } => {
                     if field.is_text() {
                         let value = if truncate_at > 0 && value.len() > truncate_at {
-                            let pos = value.floor_char_boundary(truncate_at);
+                            let pos = super::floor_char_boundary(&value, truncate_at);
                             &value[..pos]
                         } else {
                             &value

@@ -292,7 +292,7 @@ impl From<SearchValue> for Value {
             SearchValue::Text { mut value, .. } => {
                 // Truncate values larger than 16MB to avoid MySQL errors
                 if value.len() > 16_777_214 {
-                    let pos = value.floor_char_boundary(16_777_214);
+                    let pos = crate::search::floor_char_boundary(&value, 16_777_214);
                     value.truncate(pos);
                 }
 
